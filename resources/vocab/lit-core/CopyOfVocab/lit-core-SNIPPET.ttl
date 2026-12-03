@@ -1,0 +1,94 @@
+prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:      <http://www.w3.org/2001/XMLSchema#>
+prefix owl:      <http://www.w3.org/2002/07/owl#>
+prefix dcterms:  <http://purl.org/dc/terms/>
+prefix skos:     <http://www.w3.org/2004/02/skos/core#>
+prefix vann:     <http://purl.org/vocab/vann/>
+
+#
+# This value is used as the base for all LIT-related vocabulary namespace
+# IRIs.
+#
+# Unfortunately, no RDF serialization format that we know of allows prefixes
+# themselves to be prefixed, so we can't use this prefix directly when
+# declaring individual vocab prefixes, meaning we have to ensure that any
+# changes to this base IRI are updated MANUALLY in all LIT-related vocabs!
+#
+# Note: We do provide a Constant String vocab term below in this vocab (search
+# for the IRI value below!), to at least allow developers access this value
+# programmatically at runtume.
+#
+prefix lit_vocab_namespace_iri_base: <https://w3id.org/lit/vocab/> 
+
+prefix lit:      <https://w3id.org/lit/vocab/lit_core/>
+
+#
+# TODO: Update this namespace when new Artifact Generator released...
+#
+#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+
+
+lit:
+	a owl:Ontology, inrupt_gen:Ontology ;
+	owl:versionInfo "0.0.1" ;
+	owl:versionIRI <https://w3id.org/lit/namespace/vocab/core/0.0.1> ;
+ 	dcterms:title "LIT Core Ontology"@en ;
+	dcterms:description """The LIT Core Ontology. The LIT is a collection of utility libraries to ease the adoption of Linked Data/RDF for developers."""@en ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:date "2025/01/01" ;
+	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
+	vann:preferredNamespacePrefix "lit" ;
+	vann:preferredNamespaceUri "https://w3id.org/lit/namespace/vocab/lit_core/" .
+
+
+  lit:Ontology a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Ontology - NO LANG TAG" ;
+    rdfs:label "LIT Ontology - ANOTHER NO LANG TAG!!" ;
+    rdfs:label "LIT Ontology"@en ;
+    rdfs:label "Ontologie LIT"@fr ;
+    rdfs:label "Ontología LIT"@es ;
+    rdfs:label "LIT-Ontologie"@de ;
+    rdfs:comment """Class of LIT-specific ontologies. Useful for enforcing LIT constraints when generating source
+code from LIT ontologies, such as enforcing all terms to have rdfs:label and rdfs:comment predicates."""@en .
+
+  lit:MultiLingualLiteral a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    inrupt_gen:generatedSourceIriMustUsePrefix "Yes" ;
+    rdfs:label "Multi-lingual literal"@en ;
+    rdfs:label "Literal multilingüe"@es ;
+    rdfs:comment """The class of multi-lingual literal strings. Could be used by code generation to auto-generate
+ multi-lingual message resource bundles (e.g. for supporting error messages in multiple languages, or UI labels)."""@en .
+
+
+  lit:HostComponent a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Class of host components"@en ;
+    rdfs:comment """The class of hosting components, where a component can be an entire application, or a backend service, or a module or any part of an application, or a library - basically anything that can host an instance of a context."""@en .
+
+  lit:HostComponentEntrypoint a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host Component Entrypoint"@en ;
+    rdfs:comment """The class of LIT Host Component entrypoints. A component can host multiple entrypoints, each with lots of associated information (like the port number, the path, the domain, the scheme (e.g., HTTP, or HTTPS, or IPFS), etc.)."""@en .
+
+  lit:hostComponentEntrypoint a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host Component entrypoint"@en ;
+    rdfs:comment """A hosting component entrypoint contains details of a single entrypoint (e.g., the domain (or host), the port, the path within the domain, etc.)."""@en .
+
+  lit:hostComponentEntrypointHost a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host Component entrypoint host"@en ;
+    rdfs:comment """A hosting component entrypoint's host (typically a HTTP domain (e.g., https://example.com), but might also contain a path (e.g., https://example.com/application/home-page)."""@en .
+
+  lit:hostComponentEntrypointPort a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host Component entrypoint port"@en ;
+    rdfs:comment """A hosting component entrypoint's port (e.g., port 80 is the standard for HTTP traffic, port 443 for HTTPS)."""@en .
+
+  lit:hostComponent a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host component"@en ;
+    rdfs:comment """The IRI of a hosting component, which could be an entire application, or a backend service, or a module, or any part of an application, or a library - basically anything that can host an instance of a dataset."""@en .

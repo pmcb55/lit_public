@@ -1,0 +1,48 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+prefix lit:      <https://w3id.org/lit/vocab/lit_core/>
+
+# Named Graph (_ng_) prefixes: used to improve readability when referring to specific Named Graphs instances, e.g., 'GRAPH lit_ng_vocab:core' refers to the LIT Named Graph containing the vocabulary we call 'Core'.
+prefix lit_ng_shape: <https://w3id.org/lit/named_graph/shape/>
+
+GRAPH lit_ng_shape:common {
+    lit:PropertyShapeSkosPrefLabel a sh:PropertyShape ;
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:datatype rdf:langString ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:description "Allows skos:prefLabel to be either a language-tagged string or an ordinary string literal." ;
+    .
+
+    lit:PropertyShapeSkosPrefLabelLangString a sh:PropertyShape ;
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:uniqueLang true ;
+        sh:datatype rdf:langString ;
+        sh:description "Expects skos:prefLabel to be a languaged tagged string literal, at most one per language." ;
+        skos:scopeNote "For use with glossary terms, naming real world concepts, and other cases where the label is expected to be translated into multiple languages."@en ;
+    .
+
+    lit:PropertyShapeSkosPrefLabelLiteral a sh:PropertyShape ;
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:description "Allows skos:prefLabel to be a regular (non-language-tagged) string literal." ;
+        skos:scopeNote "More to be used as the general label for a resource like a variable or field."
+    .
+
+    lit:PropertyShapeSkosDefinition a sh:PropertyShape ;
+        sh:path skos:definition ;
+        sh:minCount 1 ;
+        sh:uniqueLang true ;
+        sh:datatype rdf:langString ;
+        sh:description "Expects skos:definition to be a languaged tagged string literal, at most one per language." ;
+    .
+}
