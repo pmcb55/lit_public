@@ -1,0 +1,18 @@
+prefix sh:      <http://www.w3.org/ns/shacl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix dcat:    <http://www.w3.org/ns/dcat#>
+
+<> a dcat:Catalog ;
+    dcat:dataset <#dataset> .
+
+<#dataset> a dcat:Dataset ;
+    dcterms:title "LIT Test Vocabulary"@en ;
+#    dcterms:identifier <https://example.org/health> ;      # your ontology's IRI (optional)
+    dcat:distribution                                      # ← one ontology, many files, merged
+        [ dcat:downloadURL <resources/vocab/lit-core/CopyOfVocab/lit-test.ttl> ] ,
+#        [ dcat:downloadURL <modules/encounters.ttl> ] ,
+#        [ dcat:downloadURL <modules/meds.ttl> ] 
+        ;
+#    sh:shapesGraph <shapes/patient.ttl> , <shapes/encounter.ttl> ;   # ← shapes, any location
+#    dcterms:requires <http://purl.obolibrary.org/obo/uberon.owl> ;   # ← external ref (NOT fetched)
+.
