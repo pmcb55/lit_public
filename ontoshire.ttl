@@ -13,6 +13,6 @@ prefix dcat:    <http://www.w3.org/ns/dcat#>
 #        [ dcat:downloadURL <modules/encounters.ttl> ] ,
 #        [ dcat:downloadURL <modules/meds.ttl> ] 
         ;
-#    sh:shapesGraph <shapes/patient.ttl> , <shapes/encounter.ttl> ;   # ← shapes, any location
+     sh:shapesGraph <resources/vocab/lit-core/Shape/common.trig> ;
 #    dcterms:requires <http://purl.obolibrary.org/obo/uberon.owl> ;   # ← external ref (NOT fetched)
 .
