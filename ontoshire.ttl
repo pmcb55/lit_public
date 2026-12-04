@@ -10,8 +10,6 @@ prefix dcat:    <http://www.w3.org/ns/dcat#>
 #    dcterms:identifier <https://example.org/health> ;      # your ontology's IRI (optional)
     dcat:distribution                                      # ← one ontology, many files, merged
         [ dcat:downloadURL <resources/vocab/lit-core/CopyOfVocab/lit-core-SNIPPET.ttl> ] ,
-        [ dcat:downloadURL <resources/vocab/lit-core/CopyOfVocab/lit-test.ttl> ] ,
-        ;
-     sh:shapesGraph <resources/vocab/lit-core/Shape/common.trig> ;
+        [ dcat:downloadURL <resources/vocab/lit-core/CopyOfVocab/lit-test.ttl> ] ;
+     sh:shapesGraph <resources/vocab/lit-core/Shape/common.trig> .
 #    dcterms:requires <http://purl.obolibrary.org/obo/uberon.owl> ;   # ← external ref (NOT fetched)
-.
